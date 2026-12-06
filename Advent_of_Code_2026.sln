@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AoCUtilities", "AoCUtilitie
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_01_Dusty_Shed", "Day_01_Dusty_Shed\Day_01_Dusty_Shed.csproj", "{A8DB8C8A-F09D-495F-BFAA-3B1CCDA49E99}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_02_Fulminating_Farmland", "Day_02_Fulminating_Farmland\Day_02_Fulminating_Farmland.csproj", "{32ECD6C2-C1FD-4170-998B-9B60F598F4C6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{A8DB8C8A-F09D-495F-BFAA-3B1CCDA49E99}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A8DB8C8A-F09D-495F-BFAA-3B1CCDA49E99}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A8DB8C8A-F09D-495F-BFAA-3B1CCDA49E99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32ECD6C2-C1FD-4170-998B-9B60F598F4C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32ECD6C2-C1FD-4170-998B-9B60F598F4C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32ECD6C2-C1FD-4170-998B-9B60F598F4C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32ECD6C2-C1FD-4170-998B-9B60F598F4C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
