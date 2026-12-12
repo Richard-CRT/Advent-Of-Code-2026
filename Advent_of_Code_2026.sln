@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_04_Perilous_Pier", "Day
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_05_Rhythmic_Factory", "Day_05_Rhythmic_Factory\Day_05_Rhythmic_Factory.csproj", "{02C1505A-6886-4BB4-BF64-273C240DCA88}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_06_Obscured_Airfield", "Day_06_Obscured_Airfield\Day_06_Obscured_Airfield.csproj", "{420AE4F8-87EB-4836-A22D-DFC08872209A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{02C1505A-6886-4BB4-BF64-273C240DCA88}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{02C1505A-6886-4BB4-BF64-273C240DCA88}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{02C1505A-6886-4BB4-BF64-273C240DCA88}.Release|Any CPU.Build.0 = Release|Any CPU
+		{420AE4F8-87EB-4836-A22D-DFC08872209A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{420AE4F8-87EB-4836-A22D-DFC08872209A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{420AE4F8-87EB-4836-A22D-DFC08872209A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{420AE4F8-87EB-4836-A22D-DFC08872209A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
