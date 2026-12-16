@@ -104,7 +104,7 @@ def main():
         keep_chars = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-&")
         for remove_char in set(renamed_title).difference(keep_chars):
             renamed_title = renamed_title.replace(remove_char, "")
-        renamed_title = re.sub(r"Day_(\d_.+)", "Day_0\\1", renamed_title, 1)
+        renamed_title = re.sub(r"Day_(\d_.+)", "Day_0\\1", renamed_title, count=1)
         print(f"Suggested project title is `{renamed_title}`")
         r = ""
         while r != "y" and r != "n":
