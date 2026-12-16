@@ -1,10 +1,103 @@
 ﻿using AdventOfCodeUtilities;
+using Microsoft.Z3;
+using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using static Node;
+using System.Xml.Linq;
 
 List<string> inputList = AoC.GetInputLines();
 
+(int x, int y) StringToCoord(string s)
+{
+    var split = s.Split(',');
+    return (int.Parse(split[0]), int.Parse(split[1]));
+}
+
+void P1and2()
+{
+    HashSet<string> AllVariables = new();
+
+    foreach (string instruction in inputList)
+    {
+        var split = instruction.Split(' ');
+
+        if (split[2] == "at")
+        {
+            AllVariables.Add(split[0]);
+        }
+        else if (split[2] == "between")
+        {
+            AllVariables.Add(split[0]);
+            AllVariables.Add(split[3]);
+            AllVariables.Add(split[5]);
+        }
+        else
+        {
+            AllVariables.Add(split[0]);
+            AllVariables.Add(split[4]);
+        }
+    }
+
+    using (var z3Context = new Microsoft.Z3.Context())
+    {
+        var z3AllXVariables = AllVariables.ToDictionary(s => s, s => z3Context.MkRealConst(s + "_x"));
+        var z3AllYVariables = AllVariables.ToDictionary(s => s, s => z3Context.MkRealConst(s + "_y"));
+        var z3Solver = z3Context.MkSolver();
+
+        foreach (string instruction in inputList)
+        {
+            var split = instruction.Split(' ');
+
+            Expr z3XExpr;
+            Expr z3XTarget;
+
+            Expr z3YExpr;
+            Expr z3YTarget;
+
+            if (split[2] == "at")
+            {
+                (int x, int y) = StringToCoord(split[3]);
+                z3XExpr = z3AllXVariables[split[0]];
+                z3XTarget = z3Context.MkInt(x);
+                z3YExpr = z3AllYVariables[split[0]];
+                z3YTarget = z3Context.MkInt(y);
+                //Console.WriteLine($"{split[0]} = {split[3]}");
+            }
+            else if (split[2] == "between")
+            {
+                z3XExpr = z3Context.MkMul(new List<ArithExpr>() { z3Context.MkInt(2), z3AllXVariables[split[0]] });
+                z3XTarget = z3Context.MkAdd(new List<ArithExpr>() { z3AllXVariables[split[3]], z3AllXVariables[split[5]] });
+                z3YExpr = z3Context.MkMul(new List<ArithExpr>() { z3Context.MkInt(2), z3AllYVariables[split[0]] });
+                z3YTarget = z3Context.MkAdd(new List<ArithExpr>() { z3AllYVariables[split[3]], z3AllYVariables[split[5]] });
+                //Console.WriteLine($"2{split[0]} = {split[3]} + {split[5]}");
+            }
+            else
+            {
+                (int x, int y) = StringToCoord(split[2]);
+                z3XExpr = z3AllXVariables[split[0]];
+                z3XTarget = z3Context.MkAdd(new List<ArithExpr>() { z3AllXVariables[split[4]], z3Context.MkInt(x) });
+                z3YExpr = z3AllYVariables[split[0]];
+                z3YTarget = z3Context.MkAdd(new List<ArithExpr>() { z3AllYVariables[split[4]], z3Context.MkInt(y) });
+                //Console.WriteLine($"{split[0]} = {split[4]} + {split[2]}");
+            }
+            z3Solver.Add(z3Context.MkEq(z3XExpr, z3XTarget));
+            z3Solver.Add(z3Context.MkEq(z3YExpr, z3YTarget));
+        }
+
+        var success = z3Solver.Check();
+
+        Console.WriteLine((RatNum)z3Solver.Model.Eval(z3AllXVariables["SHOVEL"])+","+ (RatNum)z3Solver.Model.Eval(z3AllYVariables["SHOVEL"]));
+        Console.ReadLine();
+        Console.WriteLine((RatNum)z3Solver.Model.Eval(z3AllXVariables["X"])+","+ (RatNum)z3Solver.Model.Eval(z3AllYVariables["X"]));
+        Console.ReadLine();
+        // Extract the values from the check call
+        //result = z3AllVariables.Sum(z3Var => ((IntNum)z3Solver.Model.Eval(z3Var)).Int);
+    }
+}
+P1and2();
+
+#region Naive P1
+/*
 foreach (string instruction in inputList)
 {
     var split = instruction.Split(' ');
@@ -61,15 +154,7 @@ void P1()
     Console.ReadLine();
 }
 
-void P2()
-{
-    bool success = Node.GetNode("VMWV").GetAbsoluteLocation(out var xLoc);
-    Console.WriteLine($"{xLoc.x},{xLoc.y}");
-    Console.ReadLine();
-}
-
 P1();
-P2();
 
 public class Node
 {
@@ -84,12 +169,6 @@ public class Node
             AllNodesDictionary[name] = newNode;
             return newNode;
         }
-    }
-
-    public static (int x, int y) StringToCoord(string s)
-    {
-        var split = s.Split(',');
-        return (int.Parse(split[0]), int.Parse(split[1]));
     }
 
     public string Name { get; set; }
@@ -208,3 +287,5 @@ public class Node
         return $"NODE `{Name}`";
     }
 }
+*/
+#endregion Naive P1
