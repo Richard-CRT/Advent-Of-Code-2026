@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.10.12224.181 stable
+VisualStudioVersion = 18.10.12224.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TemplateProject", "TemplateProject\TemplateProject.csproj", "{76377CD5-979A-8592-B162-AA1F91E5514C}"
 EndProject
@@ -20,6 +20,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_06_Obscured_Airfield", "Day_06_Obscured_Airfield\Day_06_Obscured_Airfield.csproj", "{420AE4F8-87EB-4836-A22D-DFC08872209A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_07_Lava_Flows", "Day_07_Lava_Flows\Day_07_Lava_Flows.csproj", "{27A6C06E-ED4A-4BFF-B7F5-F24AA8DA38AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_08_Word_Pass", "Day_08_Word_Pass\Day_08_Word_Pass.csproj", "{29D1DCF1-61BE-41C4-9963-D3A654C42B01}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +65,10 @@ Global
 		{27A6C06E-ED4A-4BFF-B7F5-F24AA8DA38AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{27A6C06E-ED4A-4BFF-B7F5-F24AA8DA38AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{27A6C06E-ED4A-4BFF-B7F5-F24AA8DA38AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29D1DCF1-61BE-41C4-9963-D3A654C42B01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29D1DCF1-61BE-41C4-9963-D3A654C42B01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29D1DCF1-61BE-41C4-9963-D3A654C42B01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29D1DCF1-61BE-41C4-9963-D3A654C42B01}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
